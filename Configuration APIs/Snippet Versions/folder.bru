@@ -1,0 +1,37 @@
+meta {
+  name: Snippet Versions
+  seq: 37
+}
+
+auth {
+  mode: inherit
+}
+
+docs {
+  In order to use a Policy Snippet, it must have at least one Policy Snippet Version. Snippet Versions leverage SGNL’s Graph Directory for fast, efficient, and simplified evaluation. In order to create Policy Snippet Versions against entities in the graph, SGNL makes use of Nodes, Relationships, and Conditions to pattern match in the graph.
+  
+  Common Snippet Version Fields
+  
+  ``` json
+  {
+    "snippetId": "360E7BC5-9C00-4855-93CB-E74C2AA09C92",
+    "description": "Description",
+    "nodes": [{}],
+    "relationships": [{}],
+    "condition": {},
+    "version": 1
+  }
+  
+   ```
+  
+  | Property Name | Property Type | Description |
+  | --- | --- | --- |
+  | snippetId | string | The identifier for the Snippet you wish to create this Snippet Version within. The snippetId is already set to the ID of the snippet |
+  | description | string | A friendly description that describes this version of the Policy Snippet |
+  | nodes | array of objects | Optional field to describe the types of entities that will be described in your Policy Snippet Version. More information below |
+  | relationships | array of objects | Optional field to define relationships between nodes used to evaluate the policy. More information below |
+  | condition | object | Optional field to constrain the search criteria of the nodes that should be evaluated. More information below |
+  | version | integer | The version for this Snippet Version, must be greater than the latest existing Snippet Version |
+  
+  Visit this [help site](https://help.sgnl.ai/articles/policy-management/sgnl-policy-snippet-reference/?keyword=snippet%20versions) to learn more about creating policy snippets.
+}

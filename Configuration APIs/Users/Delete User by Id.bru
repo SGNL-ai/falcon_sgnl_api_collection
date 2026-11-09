@@ -1,0 +1,23 @@
+meta {
+  name: Delete User by Id
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{SGNL_CONFIG_URL}}/users/{{userId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [{"op":"replace","path":"/username","value":"test@sgnl.ai"}]
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Patch Provider Integration Assignment by Id
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/providers/{{providerId}}/integrationAssignments/{{integrationAssignmentId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [
+    {
+      "op": "replace",
+      "path": "/enabled",
+      "value": true
+    }
+  ]
+}
+
+settings {
+  encodeUrl: true
+}

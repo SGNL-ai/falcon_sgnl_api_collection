@@ -1,0 +1,28 @@
+meta {
+  name: Create Provider
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/providers
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "tenantId": "{{tenantId}}",
+    "displayName": "My Provider",
+    "description": "Sample provider",
+    "type": "Okta"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

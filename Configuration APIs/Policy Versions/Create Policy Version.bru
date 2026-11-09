@@ -1,0 +1,35 @@
+meta {
+  name: Create Policy Version
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/policyVersions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "description": "Sample Postman policy (2).",
+      "policyId": "04c13a4d-c186-42f3-99b6-6e4d3e8f2ddb",
+      "snippetVersionIds": [
+          "{{principalSnippetId}}",
+          "{{actionSnippetId}}",
+          "{{assetSnippetId}}",
+          "{{conditionSnippetId}}"
+      ],
+      "enforced": "true",
+      "logIfMatched": "true",
+      "ownedBy": {"userId":"{{userId}}"}
+  }
+}
+
+settings {
+  encodeUrl: true
+}

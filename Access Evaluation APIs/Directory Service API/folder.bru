@@ -1,0 +1,40 @@
+meta {
+  name: Directory Service API
+  seq: 4
+}
+
+auth {
+  mode: inherit
+}
+
+docs {
+  This folder contains REST API examples for the Falcon SGNL Directory Query API.
+
+  <u><b>Directory Query API</b></u>
+
+  The Directory Query API returns a principal with all discovered related nodes and attributes as specified in the directory configuration. It supports both single `query` and multiple `queries` in the request body.
+
+  <u><b>Example</b></u> <u><b>JSON Request Body</b></u>
+
+  ``` json
+  {
+    "principal": {
+      "id": "joe@sgnl.ai"
+    },
+    "query": {
+      "action": "assume-role",
+      "assetId": "HR_Admin"
+    },
+    "context": {
+      "appName": "HR_System"
+    }
+  }
+
+   ```
+
+  The response includes an access decision plus a `records` array containing the directory query results (only present for Allow decisions).
+
+  **Note:** The `directoryId` query parameter is required for all directory query requests.
+
+  Visit the [Falcon SGNL developer site](https://developer.sgnl.ai/#sgnl-public-api) for more information.
+}

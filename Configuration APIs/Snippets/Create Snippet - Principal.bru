@@ -1,0 +1,30 @@
+meta {
+  name: Create Snippet - Principal
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/snippets
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "description": "Example Postman principal",
+     "displayName": "Example Postman principal",
+     "scope": "PRINCIPAL",
+     "tenantId": "{{tenantId}}",
+     "labelIds": [],
+     "ownedBy": {"userId":"{{userId}}"}
+  }
+}
+
+settings {
+  encodeUrl: true
+}

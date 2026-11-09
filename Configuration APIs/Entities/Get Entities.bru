@@ -1,0 +1,26 @@
+meta {
+  name: Get Entities
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/entities?datasourceId={{datasourceId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  datasourceId: {{datasourceId}}
+  ~pageSize: {{pageSize}}
+  ~pageToken: {{pageToken}}
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,44 @@
+meta {
+  name: Create Rule
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/rules
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+              "actions": [
+                  {
+                      "actionId": "{{actionId}}",
+                      "integrationId": "{{integrationId}}",
+                      "params": {
+                          "method": "POST",
+                          "requestBody": "{\"text\":\"WARNING: Test Alert to General Channel\"}"
+                      }
+                  }
+              ],
+              "displayName": "Slack Notification",
+              "enabled": true,
+              "ruleSnippetId": "{{ruleSnippetId}}",
+              "tenantId": "{{tenantId}}",
+              "type": "GraphChange",
+              "typeParams": {
+                  "graphChange": {
+                      "trigger": "Modified"
+                  }
+              }
+          }
+}
+
+settings {
+  encodeUrl: true
+}

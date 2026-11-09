@@ -1,0 +1,32 @@
+meta {
+  name: Modify Integration by Id
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/integrations/{{integrationId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "displayName": "My Integration",
+    "description": "Updated integration",
+    "entityIds": [],
+    "tenantId": "{{tenantId}}"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Replace an existing integration by its ID (full update).
+}

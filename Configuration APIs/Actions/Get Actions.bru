@@ -1,0 +1,27 @@
+meta {
+  name: Get Actions
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/actions?jurisdictionId={{jurisdictionId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  jurisdictionId: {{jurisdictionId}}
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This endpoint makes an HTTP GET request to retrieve a list of actions based on the provided jurisdiction ID. The response will be in JSON format and will include an array of action objects, each containing details such as action type, creation and modification timestamps, display name, ID, input parameters, jurisdiction ID, and supported integration type.
+}

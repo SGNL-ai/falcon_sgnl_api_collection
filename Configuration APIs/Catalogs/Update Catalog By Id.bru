@@ -1,0 +1,32 @@
+meta {
+  name: Update Catalog By Id
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/catalogs/{{catalogId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "url": "https://github.com/sgnl-ai/sgnl.git",
+      "tag": "v1.1.0",
+      "displayName": "My SGNL templates cat 1",
+      "description": "My first catalog",
+      "auth": {
+          "basic" : { "username": "any", "password":"PAT" }
+      },
+      "tenantId": "{{tenantId}}"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

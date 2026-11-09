@@ -1,0 +1,25 @@
+meta {
+  name: Create Provider Integration Assignment
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/providers/{{providerId}}/integrationAssignments
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "integrationId": "{{integrationId}}"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Provider Hooks API
+  seq: 5
+}
+
+auth {
+  mode: inherit
+}
+
+docs {
+  This folder contains REST API examples for the Falcon SGNL Provider Hooks API.
+
+  <u><b>Provider Hooks API</b></u>
+
+  The Provider Hooks endpoint routes incoming requests to the appropriate integration and Access API endpoint (e.g. /evaluations, /search, etc.) based on the route configuration in a provider integration assignment.
+
+  This is a single endpoint that can accept any of the standard request types:
+  - Access Evaluation Request
+  - Search Assets Request
+  - Search Principals Request
+  - Directory Query Request
+
+  The routing is determined by the provider integration assignment configuration.
+
+  Visit the [Falcon SGNL developer site](https://developer.sgnl.ai/#sgnl-public-api) for more information.
+}

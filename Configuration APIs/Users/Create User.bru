@@ -1,0 +1,28 @@
+meta {
+  name: Create User
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/users
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "displayName": "Jane Smith",
+      "signInWithPasswordEnabled": false,
+      "password": "{{password}}",
+      "email": "user@example.com"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

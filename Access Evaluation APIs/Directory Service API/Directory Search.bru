@@ -1,0 +1,72 @@
+meta {
+  name: Directory Query
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_DIRECTORY_API_URL}}?directoryId={{directoryId}}
+  body: json
+  auth: bearer
+}
+
+params:query {
+  directoryId: {{directoryId}}
+}
+
+auth:bearer {
+  token: {{PROTECTED_SYSTEM_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+
+      "principal": {
+          "id": "sgnl-training@acmecorp.ai"
+      },
+      "query": {
+          "action": "assume-role",
+          "assetId": "HR_Admin"
+      },
+      "context": {
+          "appName": "HR_System"
+      }
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+
+  This HTTP POST request queries the Falcon SGNL Directory API. It returns a principal with all discovered related nodes and attributes as specified in the directory configuration.
+
+  The `directoryId` query parameter is **required**.
+
+  ### Request Body
+  - `principal` (object, required)
+    - `id` (string, required): Identifier for the principal.
+    - `ipAddress` (string, optional): IP address from which the principal is making the request.
+    - `deviceId` (string, optional): The identifier for the device making the request.
+  - `query` (object, optional): A single query - use either `query` or `queries`, not both.
+    - `action` (string): The action the principal is trying to perform.
+    - `assetId` (string): Identifier for the asset.
+  - `queries` (array, optional): Multiple queries with additional context - use either `query` or `queries`, not both.
+    - `action` (string): The action the principal is trying to perform.
+    - `assetId` (string): Identifier for the asset.
+    - Additional key-value pairs as context.
+  - `context` (object, optional): Additional context key-value pairs.
+
+  ### Response (200 OK)
+  - `principalId` (string): Principal making the request.
+  - `decisions` (array): Directory query decisions.
+    - `action` (string): The action evaluated.
+    - `assetId` (string): Identifier for the asset.
+    - `decision` (string): "Allow" or "Deny".
+    - `reasons` (array): Reasons associated with the decision.
+    - `records` (array): Directory query results - only present for Allow decisions. Each record is an object with attributes from the directory.
+  - `evaluationDuration` (number): Time taken to make a decision in milliseconds.
+  - `issuedAt` (string): Timestamp of when the response was issued.
+
+}

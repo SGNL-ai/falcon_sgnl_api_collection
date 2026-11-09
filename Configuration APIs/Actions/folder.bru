@@ -1,0 +1,43 @@
+meta {
+  name: Actions
+  seq: 1
+}
+
+auth {
+  mode: inherit
+}
+
+docs {
+  Actions are part of the SGNL action framework for sending requests to external systems based on a graph entity change. For example, an action can be taken against a remote REST API when a node or node attribute changes in the SGNL graph.
+  
+  Actions are triggered by rules. Rules are composed of rule snippets. Rule snippets may be used to check for changes for specific nodes and attributes.
+  
+  <u><b>Example Rule JSON Request Body</b></u>
+  
+  This rule triggers when a node (defined by the rule snippet) is modified. The specific node to inspect is defined by the rule snippet (referenced by the ruleSnippetId). The action to trigger is defined by the actionId, and action is triggered for a specific protected system (identified in this rule by the integrationId).
+  
+  ``` json
+  {
+              "actions": [
+                  {
+                      "actionId": "{{actionId}}",
+                      "integrationId": "{{integrationId}}",
+                      "params": {
+                          "method": "POST",
+                          "requestBody": "{\"text\":\"WARNING: Test Alert to General Channel\"}"
+                      }
+                  }
+              ],
+              "displayName": "Slack Notification",
+              "enabled": true,
+              "ruleSnippetId": "{{ruleSnippetId}}",
+              "tenantId": "{{tenantId}}",
+              "type": "GraphChange",
+              "typeParams": {
+                  "graphChange": {
+                      "trigger": "Modified"
+                  }
+              }
+  
+   ```
+}

@@ -1,0 +1,22 @@
+meta {
+  name: SSO Config Test
+  seq: 7
+}
+
+auth {
+  mode: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+docs {
+  This folder contains endpoints for testing SSO configuration with Falcon SGNL. Use these to validate your OIDC provider settings before enabling SSO for your client.
+
+  **Workflow:**
+  1. Call **Start SSO Config Test** with your OIDC client ID, client secret, and issuer URL. This returns a redirect URL.
+  2. Open the redirect URL in a browser and authenticate with your identity provider.
+  3. After authentication, capture the authorization code and state from the callback.
+  4. Call **Verify SSO Config** with the authorization code and state to validate the configuration.
+}

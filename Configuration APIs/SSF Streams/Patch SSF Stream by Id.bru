@@ -1,0 +1,29 @@
+meta {
+  name: Patch SSF Stream by Id
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/ssfStreams/{{ssfStreamId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [
+    {
+      "op": "replace",
+      "path": "/displayName",
+      "value": "Patched SSF Stream"
+    }
+  ]
+}
+
+settings {
+  encodeUrl: true
+}

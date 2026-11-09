@@ -1,0 +1,29 @@
+meta {
+  name: Patch Rule Snippet by ID
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/ruleSnippets/{{ruleSnippetId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [
+      {
+          "op":   "replace",
+          "path": "/displayName",
+          "value": "New Display Name"
+      }
+  ]
+}
+
+settings {
+  encodeUrl: true
+}

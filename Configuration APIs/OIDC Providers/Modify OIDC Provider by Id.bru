@@ -1,0 +1,28 @@
+meta {
+  name: Modify OIDC Provider by Id
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/oidcProviders/{{oidcProviderId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "oidcClientId": "your-oidc-client-id",
+    "clientSecret": "your-client-secret",
+    "issuer": "https://your-idp.example.com/",
+    "enforced": true
+  }
+}
+
+settings {
+  encodeUrl: true
+}

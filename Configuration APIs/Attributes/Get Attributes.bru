@@ -1,0 +1,25 @@
+meta {
+  name: Get Attributes
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/attributes?entityId={{entityId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  entityId: {{entityId}}
+  ~pageSize: {{pageSize}}
+  ~pageToken: {{pageToken}}
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

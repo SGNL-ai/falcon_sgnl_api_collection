@@ -1,0 +1,18 @@
+meta {
+  name: Falcon SGNL Client Auth
+  seq: 3
+}
+
+auth {
+  mode: inherit
+}
+
+docs {
+  This folder contains the requests to authenticate with Falcon SGNL. It includes password-based sign-in, SSO login, JWKS key retrieval, and SSO configuration testing.
+
+  **Three ways to get a CONFIG_API_BEARER_TOKEN:**
+
+  1. **signInWithPassword** - Send email/password credentials. The post-response script stores the idToken automatically.
+  2. **SSO Login** (automated) - Launches a Playwright browser via Python to complete SSO. Requires `pip3 install requests playwright`. Works in CLI environments; in the Bruno desktop app, it displays fallback instructions.
+  3. **SSO Login (Manual)** - A two-step guided flow that works entirely in the Bruno desktop app. Gets the IdP redirect URL, then you paste the idToken from your browser's dev tools.
+}

@@ -1,0 +1,44 @@
+meta {
+  name: Verify SSO Config
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{SGNL_AUTH_BASE_URL}}/verifySSOConfig
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "authzCode": "<authorization_code_from_idp>",
+    "state": "<state_parameter_from_sso_test_flow>"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+
+  ### Verify SSO Config
+
+  Verify the SSO configuration being tested by providing the authorization code and state from the identity provider callback. This completes the SSO configuration test started by **Start SSO Config Test**.
+
+  Requires authentication with a valid ID token.
+
+  ### Request Body
+  - `authzCode` (string, required): The OAuth authorization code returned from the identity provider after authentication.
+  - `state` (string, required): The OIDC state parameter from the SSO test flow (exactly 41 characters).
+
+  ### Response (200 OK)
+  - `succeed` (boolean): Whether the SSO configuration test succeeded.
+
+}

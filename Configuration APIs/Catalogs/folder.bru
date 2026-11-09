@@ -1,0 +1,18 @@
+meta {
+  name: Catalogs
+  seq: 4
+}
+
+auth {
+  mode: inherit
+}
+
+docs {
+  A catalog is a collection of template files in YAML format. Templates define Systems of Records, the supported authentication methods, entities, attributes and relationships between entities. The following diagram shows how catalogs and templates are structured:
+  
+  <img src="https://content.pstmn.io/722fac54-9fae-4f09-ac48-a756f3c08734/U2NyZWVuc2hvdCAyMDI0LTAzLTI4IGF0IDQuMDcuMzDigK9QTS5wbmc=" alt="">
+  
+  A SGNL client comes bootstrapped with an SGNL system of record (SoR) Template Catalog that contains templates for well-known public SaaS SoRs, such as Salesforce, ServiceNow, Okta, Azure Active Directory, and more. Apart from those available in the SGNL catalog, users can create their own catalogs. These can either contain forked and modified versions of the SGNL-authored templates or new ones for other Systems of Record they wish to integrate into SGNL and use for syncing data. For example, the diagram above shows the Engineering and HR departments managing distinct catalogs and templates for the Systems of Record they own.
+  
+  More information on [Creating and Managing Catalogs](https://help.sgnl.ai/articles/systems-of-record/catalog/)
+}

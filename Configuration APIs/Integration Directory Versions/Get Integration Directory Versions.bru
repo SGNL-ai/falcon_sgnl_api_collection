@@ -1,0 +1,23 @@
+meta {
+  name: Get Integration Directory Versions
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/integrationDirectoryVersions?integrationDirectoryId={{integrationDirectoryId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  integrationDirectoryId: {{integrationDirectoryId}}
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

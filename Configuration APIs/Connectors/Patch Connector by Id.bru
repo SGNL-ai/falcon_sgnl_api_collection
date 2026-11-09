@@ -1,0 +1,29 @@
+meta {
+  name: Patch Connector by Id
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/connectors/{{connectorId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [
+    {
+      "op": "replace",
+      "path": "/displayName",
+      "value": "My Connector - Patched"
+    }
+  ]
+}
+
+settings {
+  encodeUrl: true
+}

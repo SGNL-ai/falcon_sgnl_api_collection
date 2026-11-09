@@ -1,0 +1,19 @@
+meta {
+  name: Get Rule Snippet by ID
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/ruleSnippets/{{ruleSnippetId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

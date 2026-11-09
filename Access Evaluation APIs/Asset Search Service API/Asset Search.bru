@@ -1,0 +1,66 @@
+meta {
+  name: Asset Search
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_ASSET_SEARCH_API_URL}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{PROTECTED_SYSTEM_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "principal": {
+      "id": "jane.smith@acmecorp.ai"
+    },
+        "queries": [
+          {
+              "action":"assume role"
+          }
+      ],
+      "context": {
+      "appName": "AWS"
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  The HTTP POST request to the Asset Search endpoint returns accessible assets for a principal given integration configuration.
+
+  ### Request Body
+
+  - `principal` (object, required)
+    - `id` (string, required): Identifier for the principal.
+    - `ipAddress` (string, optional): IP address from which the principal is making the request.
+    - `deviceId` (string, optional): The identifier for the device making the request.
+  - `queries` (array, required): Collection of actions (1-20 items).
+    - `action` (string, optional): The action the principal is trying to perform on the asset.
+  - `context` (object, optional): Additional context key-value pairs.
+
+  ### Response (200 OK)
+
+  - `principalId` (string): Principal making the request.
+  - `ipAddress` (string): IP address from which the principal made the request.
+  - `deviceId` (string): The identifier for the device making the request.
+  - `decisions` (array): Contains decision objects with:
+    - `action` (string): The action evaluated.
+    - `assetId` (string): Identifier for the asset.
+    - `decision` (string): "Allow" or "Deny".
+    - `assetAttributes` (object): The attributes of the asset.
+  - `evaluationDuration` (number): Time taken to make a decision in milliseconds.
+  - `issuedAt` (string): Timestamp of when the response was issued.
+  - `nextPageToken` (string): Base64 encoded token for fetching the next page of results.
+
+  Supports pagination via `pageToken` and `pageSize` query parameters.
+}

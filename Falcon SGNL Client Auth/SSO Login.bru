@@ -1,0 +1,163 @@
+meta {
+  name: SSO Login
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{SGNL_AUTH_URL}}/{{clientName}}/signInWithSSO?callbackUrlId=Console
+  body: none
+  auth: none
+}
+
+params:query {
+  callbackUrlId: Console
+}
+
+script:pre-request {
+  // ──────────────────────────────────────────────────────────────────────
+  // SSO Login - Automated Browser Flow (Node.js, no Python required)
+  //
+  // Launches the Playwright-cached Chromium (or Google Chrome) via the
+  // Chrome DevTools Protocol, completes SSO with your IdP, captures the
+  // idToken, and stores it in CONFIG_API_BEARER_TOKEN.
+  //
+  // Uses only Node.js built-ins - no pip, npm, or external packages.
+  //
+  // Prerequisites:
+  //   Chromium installed via: playwright install chromium
+  //   OR Google Chrome installed in /Applications
+  //
+  // Requires Bruno Developer Mode (shield icon, top-right).
+  // ──────────────────────────────────────────────────────────────────────
+  const clientName = bru.getEnvVar("clientName") || bru.getVar("clientName");
+  
+  if (!clientName) {
+    console.error("❌ clientName is not set.");
+    throw new Error("clientName is required for SSO login");
+  }
+  
+  let pathMod;
+  try {
+    pathMod = require("path");
+    require("child_process");
+  } catch (e) {
+    console.log("");
+    console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+    console.log("  🔐  SSO Login - Developer Mode Required");
+    console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+    console.log("");
+    console.log("  Enable Developer Mode (shield icon, top-right)");
+    console.log("  then re-run this request.");
+    console.log("");
+    console.log("  Or use the \"SSO Login (Manual)\" folder for a");
+    console.log("  step-by-step flow that works in Safe Mode.");
+    console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+    console.log("");
+    throw new Error("Developer Mode required - see console for details");
+  }
+  
+  const cdpModulePath = pathMod.resolve(__dirname, "..", "scripts", "cdp-sso.js");
+  let token = null;
+  
+  // ── Try 1: require() the CDP module directly ──
+  let cdpSso = null;
+  try {
+    cdpSso = require(cdpModulePath);
+  } catch (e) {
+    // Local require not supported in this sandbox - fall through to execSync
+  }
+  
+  if (cdpSso) {
+    console.log("🔐 Starting SSO login for client: " + clientName);
+    console.log("   A browser window will open. Log in if prompted...");
+    token = await cdpSso.getIdToken(clientName);
+  } else {
+    // ── Try 2: shell out to node with the script ──
+    console.log("ℹ️  Using node subprocess for SSO...");
+    const { execSync } = require("child_process");
+  
+    // Find a node binary
+    let nodeBin = "";
+    try {
+      nodeBin = execSync("which node 2>/dev/null", { encoding: "utf-8" }).trim();
+    } catch {}
+  
+    if (!nodeBin) {
+      const candidates = [
+        "/usr/local/bin/node",
+        "/opt/homebrew/bin/node",
+        pathMod.join(require("os").homedir(), ".nvm/current/bin/node"),
+        pathMod.join(require("os").homedir(), ".local/share/fnm/aliases/default/bin/node"),
+      ];
+      const fs = require("fs");
+      for (const c of candidates) {
+        if (fs.existsSync(c)) { nodeBin = c; break; }
+      }
+    }
+  
+    if (!nodeBin) {
+      console.error("❌ Could not find a node binary.");
+      console.error("   Install Node.js: https://nodejs.org");
+      console.error("");
+      console.error("   Or run manually in a terminal:");
+      console.error('     node "' + cdpModulePath + '" "' + clientName + '"');
+      throw new Error("node not found - see console for details");
+    }
+  
+    console.log("🔐 Starting SSO login for client: " + clientName);
+    console.log("   A browser window will open. Log in if prompted...");
+  
+    try {
+      token = execSync(
+        '"' + nodeBin + '" "' + cdpModulePath + '" "' + clientName + '"',
+        { encoding: "utf-8", timeout: 310000 }
+      ).trim();
+    } catch (execErr) {
+      const msg = execErr.stderr ? execErr.stderr.toString().trim() : execErr.message;
+      console.error("❌ SSO login failed: " + msg);
+      throw new Error("SSO login failed - see console for details");
+    }
+  }
+  
+  if (!token) {
+    throw new Error("SSO login returned an empty token");
+  }
+  
+  bru.setEnvVar("CONFIG_API_BEARER_TOKEN", "");
+  bru.setEnvVar("CONFIG_API_BEARER_TOKEN", token);
+  
+  const preview = token.substring(0, 30) + "...";
+  console.log("✅ CONFIG_API_BEARER_TOKEN set via SSO");
+  console.log("   Token preview: " + preview);
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  ### SSO Login (Automated)
+  
+  Launches a browser to complete the full Falcon SGNL SSO flow and stores the `idToken` in `CONFIG_API_BEARER_TOKEN`.
+  
+  **No Python required.** Uses the Chrome DevTools Protocol to drive Chromium or Google Chrome directly from Node.js.
+  
+  **Prerequisites** (one of):
+  
+  - Chromium installed via Playwright: `playwright install chromium`
+  - OR Google Chrome installed in /Applications
+  
+  **Requires Developer Mode** - click the shield icon in the top-right corner of Bruno to enable it.
+  
+  First run opens a browser for interactive IdP login. Subsequent runs reuse the saved IdP session (`~/.sgnl-sso-session`) and complete automatically.
+  
+  ---
+  
+  **If you're using Bruno in Safe Mode**, the script can't run. You can either:
+  
+  1. Enable Developer Mode (shield icon, top-right), or
+  2. Use the **SSO Login (Manual)** folder for a guided flow that works in Safe Mode.
+  
+}

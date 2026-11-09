@@ -1,0 +1,29 @@
+meta {
+  name: Patch OIDC Provider by Id
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/oidcProviders/{{oidcProviderId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [
+    {
+      "op": "replace",
+      "path": "/enforced",
+      "value": true
+    }
+  ]
+}
+
+settings {
+  encodeUrl: true
+}

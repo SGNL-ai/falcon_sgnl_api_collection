@@ -1,0 +1,25 @@
+meta {
+  name: Resolve Workflow Execution
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/workflowExecutions/{{workflowExecutionId}}/resolve
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "reason": "Manually resolved - action completed outside of workflow"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

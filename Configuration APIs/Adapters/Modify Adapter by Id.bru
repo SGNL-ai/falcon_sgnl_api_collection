@@ -1,0 +1,36 @@
+meta {
+  name: Modify Adapter by Id
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/adapters/{{adapterId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "displayName": "SGNL Okta Adapter",
+      "description": "First party SGNL Okta adapter implementation.",
+      "hostname": "adapter.sgnl.svc.cluster.local",
+      "port": 5000,
+      "disableTls": false,
+      "supportedAuthMechanisms": ["oAuth2ClientCredentials"],
+      "jurisdictionId": "{{jurisdictionId}}",
+      "auth": {
+          "bearer": {
+              "authToken": ""
+          }
+      }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

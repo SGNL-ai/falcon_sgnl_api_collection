@@ -1,0 +1,25 @@
+meta {
+  name: Modify Tenant by Id
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/tenants/{{tenantId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "displayName": "My Tenant - Updated"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

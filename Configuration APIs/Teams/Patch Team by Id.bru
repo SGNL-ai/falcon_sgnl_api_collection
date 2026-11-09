@@ -1,0 +1,26 @@
+meta {
+  name: Patch Team by Id
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/teams/{{teamId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [{
+      "op":   "remove",
+      "path": "/description"
+  }]
+}
+
+settings {
+  encodeUrl: true
+}

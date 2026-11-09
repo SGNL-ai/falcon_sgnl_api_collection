@@ -1,0 +1,42 @@
+meta {
+  name: Create Workflow Version
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/workflowVersions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "workflowId": "{{workflowId}}",
+    "tenantId": "{{tenantId}}",
+    "description": "Version 1",
+    "ruleSnippetId": "{{ruleSnippetId}}",
+    "type": "GraphChange",
+    "typeParams": {
+      "graphChange": {
+        "trigger": "Added"
+      }
+    },
+    "actions": [
+      {
+        "nameKey": "my_action",
+        "actionId": "{{actionId}}",
+        "integrationId": "{{integrationId}}",
+        "params": {}
+      }
+    ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,32 @@
+meta {
+  name: Create Catalog
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/catalogs
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "url": "https://github.com/sgnl-ai/sgnl.git",
+      "tag": "v1.0.0",
+      "displayName": "My templates catalog 1",
+      "description": "First catalog",
+      "auth": {
+          "basic" : { "username":"something" ,"password": "PAT" }
+      },
+      "tenantId": "{{tenantId}}"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

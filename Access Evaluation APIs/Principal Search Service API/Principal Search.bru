@@ -1,0 +1,61 @@
+meta {
+  name: Principal Search
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_PRINCIPAL_SEARCH_API_URL}}
+  body: json
+  auth: bearer
+}
+
+headers {
+  X-Request-Id: bfe9eb29-ab87-4ca3-be83-a1d5d8305716
+}
+
+auth:bearer {
+  token: {{PROTECTED_SYSTEM_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "queries": [{
+          "action": "assume role",
+          "assetId": "SGNL_EC2_Admin"
+      }],
+      "context": {
+      "appName": "AWS"
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  Returns the principals that can perform the specified actions on the specified assets.
+
+  ### Request Body
+
+  - `queries` (array, required): Collection of assets and/or actions (1-20 items).
+    - `action` (string): The action associated with the query.
+    - `assetId` (string): The asset ID associated with the query.
+  - `context` (object, optional): Additional context key-value pairs.
+
+  ### Response (200 OK)
+
+  - `decisions` (array): Access decisions and principals.
+    - `action` (string): The action associated with the decision.
+    - `assetId` (string): The asset ID associated with the decision.
+    - `principalId` (string): Identifier for the principal.
+    - `decision` (string): "Allow" or "Deny".
+    - `principalAttributes` (object): Attributes of the principal (e.g. email, name, status, etc.).
+  - `evaluationDuration` (number): Time taken to make a decision in milliseconds.
+  - `issuedAt` (string): Timestamp of when the response was issued.
+  - `nextPageToken` (string): Base64 encoded token for fetching the next page of results.
+
+  Supports pagination via `pageToken` and `pageSize` query parameters.
+}

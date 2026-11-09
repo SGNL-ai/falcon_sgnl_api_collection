@@ -1,0 +1,30 @@
+meta {
+  name: Create Snippet - Action
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/snippets
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "tenantId": "{{tenantId}}",
+      "labelIds": [],
+      "ownedBy": {"userId":"{{userId}}"},
+      "displayName": "Read",
+      "description": "Example Postman action.",
+      "scope": "ACTION"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

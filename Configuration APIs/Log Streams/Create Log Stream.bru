@@ -1,0 +1,31 @@
+meta {
+  name: Create Log Stream
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/logStreams
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "displayName": "My Log Stream",
+    "description": "Streams logs to external service",
+    "type": "splunkHec",
+    "config": {
+      "endpoint": "https://your-splunk-instance:8088/services/collector",
+      "token": "your-hec-token"
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

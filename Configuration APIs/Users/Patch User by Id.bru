@@ -1,0 +1,23 @@
+meta {
+  name: Patch User by Id
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/users/{{userId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [{"op":"replace","path":"/password","value":"{{password}}"},{"op":"replace","path":"/signInWithPasswordEnabled","value":true}]
+}
+
+settings {
+  encodeUrl: true
+}

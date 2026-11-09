@@ -1,0 +1,25 @@
+meta {
+  name: Get Git Tags
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/git-tags?url={{gitUrl}}&username=any&password={{personalAccessToken}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  url: {{gitUrl}}
+  username: any
+  password: {{personalAccessToken}}
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

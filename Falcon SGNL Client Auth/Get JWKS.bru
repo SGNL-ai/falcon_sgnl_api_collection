@@ -1,0 +1,33 @@
+meta {
+  name: Get JWKS
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{SGNL_AUTH_BASE_URL}}/.well-known/jwks.json
+  body: none
+  auth: none
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+
+  ### Retrieve ID Token JSON Web Key Set (JWKS)
+
+  Returns the public keys used to verify ID token JWTs issued by Falcon SGNL. This is a **public endpoint** and does not require authentication.
+
+  ### Response (200 OK)
+  - `keys` (array): Array of JWK key objects.
+    - `kty` (string): Key type (e.g. "RSA").
+    - `kid` (string): Key ID.
+    - `alg` (string): Algorithm used (e.g. "RS256").
+    - `use` (string): Key usage (e.g. "sig").
+    - `n` (string): Modulus (Base64URL encoded).
+    - `e` (string): Exponent (Base64URL encoded).
+
+}

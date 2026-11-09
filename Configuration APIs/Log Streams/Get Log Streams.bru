@@ -1,0 +1,19 @@
+meta {
+  name: Get Log Streams
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/logStreams
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

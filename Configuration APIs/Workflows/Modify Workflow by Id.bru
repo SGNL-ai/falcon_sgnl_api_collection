@@ -1,0 +1,27 @@
+meta {
+  name: Modify Workflow by Id
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/workflows/{{workflowId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "displayName": "My Workflow - Updated",
+    "description": "Updated workflow",
+    "enabled": true
+  }
+}
+
+settings {
+  encodeUrl: true
+}

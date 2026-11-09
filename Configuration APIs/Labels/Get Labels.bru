@@ -1,0 +1,25 @@
+meta {
+  name: Get Labels
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/labels?tenantId={{tenantId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  tenantId: {{tenantId}}
+  ~pageToken: {{pageToken}}
+  ~pageSize: {{pageSize}}
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Sync Entity Now
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/entities/{{entityId}}/sync
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

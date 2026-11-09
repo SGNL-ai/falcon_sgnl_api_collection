@@ -1,0 +1,40 @@
+meta {
+  name: Modify Rule by Id
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/rules/{{ruleId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "displayName": "My Rule - Updated",
+      "type": "GraphChange",
+      "typeParams": {
+          "graphChange": {
+              "trigger": "Added"
+          }
+      },
+      "ruleSnippetId": "{{ruleSnippetId}}",
+      "actions": [
+          {
+              "actionId": "{{actionId}}",
+              "integrationId": "{{integrationId}}",
+              "params": {}
+          }
+      ],
+      "enabled": true
+  }
+}
+
+settings {
+  encodeUrl: true
+}

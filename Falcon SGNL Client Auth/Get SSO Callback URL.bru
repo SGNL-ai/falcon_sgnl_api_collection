@@ -1,0 +1,33 @@
+meta {
+  name: Get SSO Callback URL
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{SGNL_AUTH_BASE_URL}}/ssoCallbackURL
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+
+  ### Get SSO Callback URL
+
+  Returns the SSO callback URL configured for this Falcon SGNL client. This URL is needed when configuring the OIDC application in your identity provider.
+
+  Requires authentication with a valid ID token.
+
+  ### Response (200 OK)
+  - `ssoCallbackURL` (string): The SSO callback URL to configure in your identity provider.
+
+}

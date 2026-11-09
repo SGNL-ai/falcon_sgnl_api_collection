@@ -1,0 +1,23 @@
+meta {
+  name: Patch Attribute by Id
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/attributes/{{attributeId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [{"op":"replace","path":"/list","value":true}]
+}
+
+settings {
+  encodeUrl: true
+}

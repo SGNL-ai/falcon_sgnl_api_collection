@@ -1,0 +1,35 @@
+meta {
+  name: Patch Integration by Id
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/integrations/{{integrationId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [
+    {
+      "op": "replace",
+      "path": "/displayName",
+      "value": "Updated Integration Name"
+    }
+  ]
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Partially update an integration using JSON Patch (RFC 6902).
+
+  Supported operations: add, remove, replace, move, copy, test.
+}

@@ -1,0 +1,459 @@
+meta {
+  name: Create Adapter
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/adapters
+  body: json
+  auth: bearer
+}
+
+headers {
+  Authorization: 
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "displayName": "SGNL Postman Adapter",
+      "description": "SGNL Postman Adapter",
+      "hostname": "adapter.sgnl.svc.cluster.local",
+      "port": 5000,
+      "disableTls": false,
+      "supportedAuthMechanisms": ["bearer"],
+      "supportedDatasourceType": "Postman-1.0.0",
+      "jurisdictionId": "{{jurisdictionId}}",
+      "apiVersion": "V1",
+      "auth": {
+          "bearer": {
+              "authToken": "{{adapterAuthToken}}"
+          }
+      }
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Create Shared Okta
+  
+  request: {
+    url: {{configUrl}}/adapters
+    method: POST
+    mode: json
+    body:json: {
+      {
+          "displayName": "SGNL Okta Adapter",
+          "description": "SGNL Okta adapter",
+          "hostname": "adapter-sgnl.sgnl.svc.cluster.local",
+          "port": 80,
+          "disableTls": true,
+          "supportedAuthMechanisms": ["oAuth2ClientCredentials", "bearer"],
+          "supportedDatasourceType": "Okta-1.0.1",
+          "jurisdictionId": "{{jurisdictionId}}",
+          "apiVersion": "V1",
+          "auth": {
+              "bearer": {
+                  "authToken": "{{adapterAuthToken}}"
+              }
+          }
+      }
+    }
+  }
+  
+  response: {
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: Create Shared IdentityNow
+  
+  request: {
+    url: {{configUrl}}/adapters
+    method: POST
+    mode: json
+    body:json: {
+      {
+          "displayName": "SGNL IdentityNow Adapter",
+          "description": "SGNL IdentityNow adapter",
+          "hostname": "adapter-sgnl.sgnl.svc.cluster.local",
+          "port": 80,
+          "disableTls": true,
+          "supportedAuthMechanisms": ["oAuth2ClientCredentials"],
+          "supportedDatasourceType": "IdentityNow-1.0.0",
+          "jurisdictionId": "{{jurisdictionId}}",
+          "apiVersion": "V1",
+          "auth": {
+              "bearer": {
+                  "authToken": "{{adapterAuthToken}}"
+              }
+          }
+      }
+    }
+  }
+  
+  response: {
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: Create Shared PagerDuty
+  
+  request: {
+    url: {{configUrl}}/adapters
+    method: POST
+    mode: json
+    body:json: {
+      {
+          "displayName": "SGNL PagerDuty Adapter",
+          "description": "SGNL PagerDuty adapter",
+          "hostname": "adapter-sgnl.sgnl.svc.cluster.local",
+          "port": 80,
+          "disableTls": true,
+          "supportedAuthMechanisms": ["oAuth2ClientCredentials", "bearer"],
+          "supportedDatasourceType": "PagerDuty-1.0.0",
+          "jurisdictionId": "{{jurisdictionId}}",
+          "apiVersion": "V1",
+          "auth": {
+              "bearer": {
+                  "authToken": "{{adapterAuthToken}}"
+              }
+          }
+      }
+    }
+  }
+  
+  response: {
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: Create Shared SCIM
+  
+  request: {
+    url: {{configUrl}}/adapters
+    method: POST
+    mode: json
+    headers: {
+      Authorization: {{scap-idToken}}
+    }
+  
+    body:json: {
+      {
+          "displayName": "SGNL SCIM 2.0 Adapter",
+          "description": "SGNL SCIM 2.0 adapter",
+          "hostname": "adapter-sgnl.sgnl.svc.cluster.local",
+          "port": 80,
+          "disableTls": true,
+          "supportedAuthMechanisms": ["oAuth2ClientCredentials", "bearer", "basic"],
+          "supportedDatasourceType": "SCIM2.0-1.0.0",
+          "jurisdictionId": "{{jurisdictionId}}",
+          "apiVersion": "V1",
+          "auth": {
+              "bearer": {
+                  "authToken": "{{adapterAuthToken}}"
+              }
+          }
+      }
+    }
+  }
+  
+  response: {
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: Create Shared Duo
+  
+  request: {
+    url: {{configUrl}}/adapters
+    method: POST
+    mode: json
+    headers: {
+      Authorization: {{scap-idToken}}
+    }
+  
+    body:json: {
+      {
+          "displayName": "SGNL Duo Adapter",
+          "description": "SGNL Duo adapter",
+          "hostname": "adapter-sgnl.sgnl.svc.cluster.local",
+          "port": 80,
+          "disableTls": true,
+          "supportedAuthMechanisms": ["basic"],
+          "supportedDatasourceType": "Duo-1.0.0",
+          "jurisdictionId": "{{jurisdictionId}}",
+          "apiVersion": "V1",
+          "auth": {
+              "bearer": {
+                  "authToken": "{{adapterAuthToken}}"
+              }
+          }
+      }
+    }
+  }
+  
+  response: {
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: Create Shared Azure AD
+  
+  request: {
+    url: {{configUrl}}/adapters
+    method: POST
+    mode: json
+    body:json: {
+      {
+          "displayName": "SGNL Azure AD Adapter",
+          "description": "SGNL Azure AD adapter",
+          "hostname": "adapter-sgnl.sgnl.svc.cluster.local",
+          "port": 80,
+          "disableTls": true,
+          "supportedAuthMechanisms": ["oAuth2ClientCredentials"],
+          "supportedDatasourceType": "AzureAD-1.0.1",
+          "jurisdictionId": "{{jurisdictionId}}",
+          "apiVersion": "V1",
+          "auth": {
+              "bearer": {
+                  "authToken": "{{adapterAuthToken}}"
+              }
+          }
+      }
+    }
+  }
+  
+  response: {
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: Create Shared Jira
+  
+  request: {
+    url: {{configUrl}}/adapters
+    method: POST
+    mode: json
+    body:json: {
+      {
+          "displayName": "SGNL Jira Adapter",
+          "description": "SGNL Jira adapter",
+          "hostname": "adapter-sgnl.sgnl.svc.cluster.local",
+          "port": 80,
+          "disableTls": true,
+          "supportedAuthMechanisms": ["basic"],
+          "supportedDatasourceType": "Jira-1.0.0",
+          "jurisdictionId": "{{jurisdictionId}}",
+          "apiVersion": "V1",
+          "auth": {
+              "bearer": {
+                  "authToken": "{{adapterAuthToken}}"
+              }
+          }
+      }
+    }
+  }
+  
+  response: {
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: Create Shared Salesforce
+  
+  request: {
+    url: {{configUrl}}/adapters
+    method: POST
+    mode: json
+    body:json: {
+      {
+          "displayName": "SGNL Salesforce Adapter",
+          "description": "SGNL Salesforce adapter",
+          "hostname": "adapter-sgnl.sgnl.svc.cluster.local",
+          "port": 80,
+          "disableTls": true,
+          "supportedAuthMechanisms": ["oAuth2ClientCredentials"],
+          "supportedDatasourceType": "Salesforce-1.0.1",
+          "jurisdictionId": "{{jurisdictionId}}",
+          "apiVersion": "V1",
+          "auth": {
+              "bearer": {
+                  "authToken": "{{adapterAuthToken}}"
+              }
+          }
+      }
+    }
+  }
+  
+  response: {
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: Create Shared ServiceNow
+  
+  request: {
+    url: {{configUrl}}/adapters
+    method: POST
+    mode: json
+    body:json: {
+      {
+          "displayName": "SGNL ServiceNow Adapter",
+          "description": "SGNL ServiceNow adapter",
+          "hostname": "adapter-sgnl.sgnl.svc.cluster.local",
+          "port": 80,
+          "disableTls": true,
+          "supportedAuthMechanisms": ["basic"],
+          "supportedDatasourceType": "ServiceNow-1.0.1",
+          "jurisdictionId": "{{jurisdictionId}}",
+          "apiVersion": "V1",
+          "auth": {
+              "bearer": {
+                  "authToken": "{{adapterAuthToken}}"
+              }
+          }
+      }
+    }
+  }
+  
+  response: {
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: Create Shared GitHub Adapter
+  
+  request: {
+    url: {{configUrl}}/adapters
+    method: POST
+    mode: json
+    headers: {
+      Authorization: Bearer {{CONFIG_API_BEARER_TOKEN}}
+    }
+  
+    body:json: {
+      {
+          "displayName": "SGNL GitHub Adapter",
+          "description": "SGNL GitHub adapter",
+          "hostname": "adapter-sgnl.sgnl.svc.cluster.local",
+          "port": 80,
+          "disableTls": true,
+          "supportedAuthMechanisms": ["bearer"],
+          "supportedDatasourceType": "GitHub-1.0.0",
+          "jurisdictionId": "{{jurisdictionId}}",
+          "apiVersion": "V1",
+          "auth": {
+              "bearer": {
+                  "authToken": "<token>"
+              }
+          }
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      server: istio-envoy
+      date: Wed, 13 Mar 2024 17:31:15 GMT
+      content-type: application/json; charset=UTF-8
+      content-length: 562
+      vary: Origin
+      x-request-id: 022362f5-245d-4621-ad32-60b3d0c455f8
+      x-envoy-upstream-service-time: 45
+    }
+  
+    status: {
+      code: 201
+      text: Created
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "apiVersion": "V1",
+            "auth": {
+                "bearer": {}
+            },
+            "createdAt": "2024-03-13T17:31:15.097989468Z",
+            "createdBy": "0264bf6a-0af4-402b-8b49-59c802d5e9f3",
+            "description": "SGNL GitHub adapter",
+            "disableTls": true,
+            "displayName": "SGNL GitHub Adapter",
+            "hostname": "adapter-sgnl.sgnl.svc.cluster.local",
+            "id": "7d86e5de-2999-4d66-8138-d20fc90b196d",
+            "jurisdictionId": "{{jurisdictionId}}",
+            "modifiedAt": "2024-03-13T17:31:15.097989468Z",
+            "modifiedBy": "0264bf6a-0af4-402b-8b49-59c802d5e9f3",
+            "port": 80,
+            "supportedAuthMechanisms": [
+                "bearer"
+            ],
+            "supportedDatasourceType": "GitHub-1.0.0"
+        }
+      '''
+    }
+  }
+}

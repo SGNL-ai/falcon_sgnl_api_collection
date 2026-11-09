@@ -1,0 +1,37 @@
+meta {
+  name: Patch Datasource
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/datasources/{{datasourceId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [
+      {
+          "op": "replace",
+          "path": "/adapter/config",
+          "value": "ewoJInZlcnNpb24iOiAxLAoJImNvbmZpZyI6IHsKCQkicmVxdWVzdFRpbWVvdXQiOiAiMTBzIiwKCQkiYXp1cmVhZCI6IHt9Cgl9Cn0K"
+      }
+  ]
+}
+
+script:post-response {
+  let response = res.getBody(),
+      id = response['id'];
+  
+  if(id != null)
+  bru.setEnvVar("datasourceId", id);
+}
+
+settings {
+  encodeUrl: true
+}

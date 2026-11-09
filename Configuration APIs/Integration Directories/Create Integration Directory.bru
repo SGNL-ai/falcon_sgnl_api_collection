@@ -1,0 +1,27 @@
+meta {
+  name: Create Integration Directory
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/integrationDirectories
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "integrationId": "{{integrationId}}",
+    "displayName": "My Directory",
+    "description": "Sample integration directory"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

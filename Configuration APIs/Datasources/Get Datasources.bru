@@ -1,0 +1,75 @@
+meta {
+  name: Get Datasources
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/datasources?tenantId={{tenantId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  tenantId: {{tenantId}}
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+script:post-response {
+  let response = res.getBody();
+  d = response['data'][0]
+  
+  bru.setEnvVar("datasourceId", d['id']);
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This endpoint retrieves a list of datasources based on the provided tenantId. The response will be in JSON format and will include various details about each datasource such as adapter configuration, address, authentication details, creation and modification information, sync settings, and type.
+  
+  The response will have a status code of 200 indicating a successful request.
+  
+  Example Response:
+  
+  ``` json
+  {
+      "data": [
+          {
+              "adapterConfig": "",
+              "adapterIds": [""],
+              "address": "",
+              "auth": {
+                  "oAuth2ClientCredentials": {
+                      "authStyle": "",
+                      "clientId": "",
+                      "scope": "",
+                      "tokenUrl": ""
+                  }
+              },
+              "createdAt": "",
+              "createdBy": "",
+              "defaultApiCallFrequency": "",
+              "defaultApiCallMinInterval": 0,
+              "defaultSyncFrequency": "",
+              "defaultSyncMinInterval": 0,
+              "description": "",
+              "displayName": "",
+              "icon": "",
+              "id": "",
+              "labelIds": [],
+              "modifiedAt": "",
+              "modifiedBy": "",
+              "syncEnabled": true,
+              "tenantId": "",
+              "type": ""
+          }
+      ]
+  }
+  
+   ```
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Create Label
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/labels
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "color": "#FFFF00",
+      "description": "Label description",
+      "name": "Sample Postman Label",
+      "tenantId": "{{tenantId}}"
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}

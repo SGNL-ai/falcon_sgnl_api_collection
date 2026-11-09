@@ -1,0 +1,30 @@
+meta {
+  name: PolicyLens API
+  seq: 24
+}
+
+auth {
+  mode: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+docs {
+  The policy lens API allows developers to simulate policy evaluation by sending a request context with a protected system ID, principal, action, and assetId. The policy evaluation will result in an Allow or Deny decision, and list all the policy snippets that matched or failed to match.
+  
+  <u><b>Example JSON Request Body</b></u>
+  
+  ``` json
+  {
+      "integrationId": "{{integrationId}}",
+      "principal": {
+          "id": "joe@sgnl.ai"
+      },
+      "action": "access",
+      "assetId": "production-system"
+  }
+  
+   ```
+}

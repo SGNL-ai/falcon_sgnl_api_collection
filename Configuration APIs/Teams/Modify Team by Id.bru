@@ -1,0 +1,26 @@
+meta {
+  name: Modify Team by Id
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/teams/{{teamId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "displayName": "Updated Test Team",
+      "description": "Updated Example Team Description"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

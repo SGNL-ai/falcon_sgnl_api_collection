@@ -1,0 +1,28 @@
+meta {
+  name: Modify Snippet by Id
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/snippets/{{snippetId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "tenantId": "{{tenantId}}",
+      "displayName": "ANY",
+      "description": "",
+      "scope": "ASSET"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Get User Permission Set Assignments
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/users/{{userId}}/permissionSetAssignments
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

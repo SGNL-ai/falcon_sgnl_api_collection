@@ -1,0 +1,26 @@
+meta {
+  name: Create Team
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/teams
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "displayName": "Test Postman Team",
+      "description": "Example Team Description"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,55 @@
+meta {
+  name: Asset Search Service API
+  seq: 2
+}
+
+auth {
+  mode: inherit
+}
+
+docs {
+  This folder contains REST API examples for the Falcon SGNL Asset Search API.
+
+  <u><b>Asset Search API</b></u>
+
+  The Asset Search API provides a protected system or client with a list of assets a principal can access for a given action. The protected system or client sends the request context information of principalId and action as part of an asset search query. The Falcon SGNL policy engine evaluates policy and responds with a list of assets and their attributes.
+
+  <u><b>Example</b></u> <u><b>JSON Request Body</b></u>
+
+  The example below checks what assets the user (joe@sgnl.ai) can access for the "access" action. The Falcon SGNL Asset Search API also supports multiple queries in the same request.
+
+  ``` json
+  {
+    "principal": {
+      "id": "joe@sgnl.ai"
+    },
+    "queries": [
+      {
+        "action": "access"
+      }
+    ]
+  }
+
+   ```
+
+  <u><b>Multiple Query Example</b></u>
+
+  ``` json
+  {
+    "principal": {
+      "id": "joe@sgnl.ai"
+    },
+    "queries": [
+      {
+        "action": "access"
+      },
+      {
+        "action": "write"
+      }
+    ]
+  }
+
+   ```
+
+  Visit the [Falcon SGNL developer site](https://developer.sgnl.ai/#sgnl-public-api) for more information.
+}

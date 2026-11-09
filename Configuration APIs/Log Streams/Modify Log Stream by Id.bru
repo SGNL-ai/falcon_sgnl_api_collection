@@ -1,0 +1,31 @@
+meta {
+  name: Modify Log Stream by Id
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/logStreams/{{logStreamId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "displayName": "Updated Log Stream",
+    "description": "Updated description",
+    "type": "splunkHec",
+    "config": {
+      "endpoint": "https://your-splunk-instance:8088/services/collector",
+      "token": "your-hec-token"
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

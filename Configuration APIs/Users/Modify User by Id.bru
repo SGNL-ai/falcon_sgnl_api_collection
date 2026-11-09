@@ -1,0 +1,29 @@
+meta {
+  name: Modify User by Id
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/users/{{userId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "displayName": "Jane Smith",
+      "role": "Admin",
+      "signInWithPasswordEnabled": true,
+      "username": "user@example.com",
+      "password": "{{password}}"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

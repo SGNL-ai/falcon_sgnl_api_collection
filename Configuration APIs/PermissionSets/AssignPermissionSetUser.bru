@@ -1,0 +1,24 @@
+meta {
+  name: AssignPermissionSetUser
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/permissionSets/assign?permissionSetId={{permissionSetId}}&targetId=users/{{userId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  permissionSetId: {{permissionSetId}}
+  targetId: users/{{userId}}
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

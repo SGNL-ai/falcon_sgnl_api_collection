@@ -1,0 +1,34 @@
+meta {
+  name: Create Integration
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/integrations
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "displayName": "My Integration",
+    "description": "Example integration",
+    "entityIds": [],
+    "tenantId": "{{tenantId}}"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Create a new integration (formerly protected system).
+
+  Integrations define how external applications connect to Falcon SGNL for access evaluations.
+}

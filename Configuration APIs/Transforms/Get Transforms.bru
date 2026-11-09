@@ -1,0 +1,23 @@
+meta {
+  name: Get Transforms
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/transforms?integrationId={{integrationId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  integrationId: {{integrationId}}
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

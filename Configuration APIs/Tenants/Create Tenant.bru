@@ -1,0 +1,28 @@
+meta {
+  name: Create Tenant
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/tenants
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "displayName": "My Tenant",
+    "jurisdictionIds": [
+      "{{jurisdictionId}}"
+    ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}
