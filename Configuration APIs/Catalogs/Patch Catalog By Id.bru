@@ -1,0 +1,27 @@
+meta {
+  name: Patch Catalog By Id
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/catalogs/{{catalogId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [
+      {"op":"add","path":"/description", "value": "New Catalog"},
+      {"op":"remove","path":"/auth"},
+      {"op":"replace","path":"/description","value":"SGNL Catalog 1"}
+  ]
+}
+
+settings {
+  encodeUrl: true
+}

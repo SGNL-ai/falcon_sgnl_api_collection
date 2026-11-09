@@ -1,0 +1,23 @@
+meta {
+  name: Get Teams
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/teams?statusFields=memberCount
+  body: none
+  auth: bearer
+}
+
+params:query {
+  statusFields: memberCount
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

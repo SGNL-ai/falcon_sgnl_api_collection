@@ -1,0 +1,25 @@
+meta {
+  name: Retry Workflow Execution
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/workflowExecutions/{{workflowExecutionId}}/retry
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "reason": "Retrying after network outage"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

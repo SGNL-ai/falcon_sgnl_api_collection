@@ -1,0 +1,59 @@
+meta {
+  name: Create Snippet Version - Condition
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/snippetVersions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+     "nodes": [
+      {
+        "entityId": "{{entityId}}",
+        "nodeName": "SNOWUser",
+        "queryFieldName": "principalId"
+      },
+      {
+        "entityId": "{{entityId}}",
+        "nodeName": "SNOWIncident"
+      }
+    ],
+    "relationships": [
+      {
+        "relationshipName": "AssignedToUser",
+        "fromNodeName": "SNOWIncident",
+        "toNodeName": "SNOWUser",
+        "transitive": true,
+        "undirected": false
+      }
+    ],
+    "condition": {
+      "predicate": {
+        "lhs": {
+          "attributeId": "{{attributeId}}",
+          "nodeName": "SNOWIncident"
+        },
+        "op": "EqualTo",
+        "rhs": {
+          "string": "active"
+        }
+      }
+    },
+      "description": "Check if user has an active incident.",
+      "snippetId": "{{snippetId}}",
+      "version": 1
+  }
+}
+
+settings {
+  encodeUrl: true
+}

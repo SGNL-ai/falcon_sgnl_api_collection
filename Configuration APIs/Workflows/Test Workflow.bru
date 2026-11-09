@@ -1,0 +1,25 @@
+meta {
+  name: Test Workflow
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/workflows/{{workflowId}}/test
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "testInput": {}
+  }
+}
+
+settings {
+  encodeUrl: true
+}

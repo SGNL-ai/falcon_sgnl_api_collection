@@ -1,0 +1,30 @@
+meta {
+  name: Modify Relationship by Id
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/relationships/{{relationshipId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "tenantId": "{{tenantId}}",
+      "name": "Manager",
+      "join": {
+          "fromAttributeId": "bbbe548b-9748-45e2-a389-921e4ad69abf",
+          "toAttributeId": "48d82df9-7bd8-4f85-a714-cef89abf1740"
+      }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

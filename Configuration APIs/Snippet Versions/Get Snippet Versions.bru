@@ -1,0 +1,25 @@
+meta {
+  name: Get Snippet Versions
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/snippetVersions?snippetId={{snippetId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  snippetId: {{snippetId}}
+  ~pageToken: {{pageToken}}
+  ~pageSize: {{pageSize}}
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

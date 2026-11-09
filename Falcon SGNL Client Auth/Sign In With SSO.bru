@@ -1,0 +1,36 @@
+meta {
+  name: Sign In With SSO
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{SGNL_AUTH_URL}}/{{clientName}}/signInWithSSO
+  body: none
+  auth: none
+}
+
+params:query {
+  ~callbackUrlId: Console
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+
+  ### Sign In With SSO
+
+  Authenticate a user using SSO. This endpoint redirects the user to the configured identity provider for authentication.
+
+  ### Query Parameters
+  - `callbackUrlId` (string, optional): The identifier of the OIDC callback URL. Values: "Console" or "Admin". Defaults to "Console".
+
+  ### Response
+  - **302 Found**: Redirects to the identity provider's login page.
+
+  **Note:** This endpoint initiates the SSO flow by redirecting to the IdP. After the user authenticates with the IdP, the authorization code is returned and can be used with the **Create SSO Session** endpoint to obtain an ID token.
+
+}

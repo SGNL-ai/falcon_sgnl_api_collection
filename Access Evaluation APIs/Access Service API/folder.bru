@@ -1,0 +1,62 @@
+meta {
+  name: Access Service API
+  seq: 1
+}
+
+auth {
+  mode: inherit
+}
+
+docs {
+  This folder contains REST API examples for the Falcon SGNL Access Evaluation API.
+
+  <u><b>Access Evaluation API</b></u>
+
+  The Access Evaluation API provides a protected system or client with an Allow or Deny decision. The protected system or client sends the request context information like the principalId, action, and asset as part of an access evaluation query. The Falcon SGNL policy engine evaluates policy and responds with an Allow or Deny.
+
+  <u><b>Example</b></u> <u><b>JSON Request Body</b></u>
+
+  The example below checks if the user (joe@sgnl.ai) is allowed the "access" action on the "production-system" asset. The Falcon SGNL Access API also supports multiple queries in the same request.
+
+  ``` json
+  {
+    "principal": {
+      "id": "joe@sgnl.ai",
+      "ipAddress": "172.217.22.14",
+      "deviceId": "48:65:ee:17:7e:0b"
+    },
+    "queries": [
+      {
+        "action": "access",
+        "assetId": "production-system"
+      }
+    ]
+  }
+
+   ```
+
+  <u><b>Multiple Query Example</b></u>
+
+  ``` json
+  {
+    "principal": {
+      "id": "joe@sgnl.ai",
+      "ipAddress": "172.217.22.14",
+      "deviceId": "48:65:ee:17:7e:0b"
+    },
+    "queries": [
+      {
+        "action": "access",
+        "assetId": "production-system"
+      },
+      {
+        "action": "write",
+        "assetId": "production-system"
+      }
+    ]
+  }
+
+   ```
+
+  Visit the [Falcon SGNL developer site](https://developer.sgnl.ai/#sgnl-public-api) for more information.
+}

@@ -1,0 +1,66 @@
+meta {
+  name: Modify Entity by Id
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/entities/{{entityId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "attributes": [
+          {
+              "attributeName": "id",
+              "attributeType": "STRING"
+          },
+          {
+              "attributeName": "userPrincipalName",
+              "attributeType": "STRING"
+          },
+          {
+              "attributeName": "displayName",
+              "attributeType": "STRING"
+          },
+          {
+              "attributeName": "givenName",
+              "attributeType": "STRING"
+          },
+          {
+              "attributeName": "jobTitle",
+              "attributeType": "STRING"
+          },
+          {
+              "attributeName": "mail",
+              "attributeType": "STRING"
+          },
+          {
+              "attributeName": "officeLocation",
+              "attributeType": "STRING"
+          },
+          {
+              "attributeName": "city",
+              "attributeType": "STRING"
+          }
+      ],
+      "createdAt": "2022-10-25T15:00:07.76265903Z",
+      "datasourceId": "5fc8e130-d83a-4418-a77c-b596d465189c",
+      "displayName": "AzureActiveDirectoryUser",
+      "enabled": true,
+      "entityType": "user",
+      "id": "865f4142-3347-48fc-9fe6-30f5d373a545",
+      "modifiedAt": "2022-10-25T15:00:07.76265903Z",
+      "pageSize": 100
+  }
+}
+
+settings {
+  encodeUrl: true
+}

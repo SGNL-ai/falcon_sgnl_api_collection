@@ -1,0 +1,23 @@
+meta {
+  name: Modify Policy Group by Id
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/policyGroups/{{policyGroupId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [{"op":"replace","path":"/policyVersions/0/policyVersionId","value":"29b1400d-b7d3-4eb9-b38e-116caf2bb6ab"}]
+}
+
+settings {
+  encodeUrl: true
+}

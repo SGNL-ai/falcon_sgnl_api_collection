@@ -1,0 +1,37 @@
+meta {
+  name: Get Sign-In Methods
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{SGNL_AUTH_URL}}/{{clientName}}/signInMethods
+  body: none
+  auth: none
+}
+
+params:query {
+  ~callbackUrlId: Console
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+
+  ### Get Sign-In Methods
+
+  Check which sign-in methods are enabled on the Falcon SGNL client (password, SSO, or both). This is a public endpoint and does not require authentication.
+
+  ### Query Parameters
+  - `callbackUrlId` (string, optional): The identifier of the OIDC callback URL. Values: "Console" or "Admin". Defaults to "Console".
+
+  ### Response (200 OK)
+  - `data` (array): Array of sign-in method objects.
+    - `method` (string): The sign-in method - "PASSWORD" or "SSO".
+    - `oidcProviderId` (string, optional): UUID of the OIDC provider (present for SSO method).
+    - `oidcProviderValidated` (boolean, optional): Whether the OIDC provider has been validated.
+
+}

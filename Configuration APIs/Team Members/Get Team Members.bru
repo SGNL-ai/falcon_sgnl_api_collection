@@ -1,0 +1,19 @@
+meta {
+  name: Get Team Members
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/teams/{{teamId}}/members
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

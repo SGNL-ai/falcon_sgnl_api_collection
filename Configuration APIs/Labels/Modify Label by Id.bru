@@ -1,0 +1,28 @@
+meta {
+  name: Modify Label by Id
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/labels/{{labelId}}
+  body: text
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:text {
+  {
+      "color": "#001",
+      "description": "Label description",
+      "name": "Label name"
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}

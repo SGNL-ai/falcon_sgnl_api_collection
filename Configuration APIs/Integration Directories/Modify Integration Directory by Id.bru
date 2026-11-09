@@ -1,0 +1,26 @@
+meta {
+  name: Modify Integration Directory by Id
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/integrationDirectories/{{integrationDirectoryId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "displayName": "My Directory - Updated",
+    "description": "Updated integration directory"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

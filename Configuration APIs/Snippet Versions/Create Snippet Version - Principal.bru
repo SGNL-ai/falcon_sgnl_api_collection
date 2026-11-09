@@ -1,0 +1,35 @@
+meta {
+  name: Create Snippet Version - Principal
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/snippetVersions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "createdAt": "2025-08-20T20:21:29.052144292Z",
+    "createdBy": "b7f1fa8e-6100-4d5c-9e6b-6e056c1fdd1c",
+    "description": "",
+    "nodes": [
+      {
+        "entityId": "31cad415-c5aa-4618-ae45-e33568221064",
+        "nodeName": "OktaUser",
+        "queryFieldName": "principalId"
+      }
+    ],
+    "snippetId": "a4ba342e-d01e-4e15-9173-4283cf99a906"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

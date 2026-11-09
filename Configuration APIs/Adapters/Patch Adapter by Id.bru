@@ -1,0 +1,23 @@
+meta {
+  name: Patch Adapter by Id
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/config/v2/adapters/{{adapterId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [{"op":"replace","path":"/description","value":"First party SGNL Okta adapter implementation v2."}]
+}
+
+settings {
+  encodeUrl: true
+}

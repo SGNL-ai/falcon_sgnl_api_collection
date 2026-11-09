@@ -1,0 +1,52 @@
+meta {
+  name: Principal Search Service API
+  seq: 3
+}
+
+auth {
+  mode: inherit
+}
+
+docs {
+  This folder contains REST API examples for the Falcon SGNL Principal Search API.
+
+  <u><b>Principal Search API</b></u>
+
+  The Principal Search API provides a protected system or client with a list of principals that can perform an action on a given asset. The protected system or client sends the request context information of action and asset as part of a principal search query. The Falcon SGNL policy engine evaluates policy and responds with a list of principals and their attributes.
+
+  <u><b>Example</b></u> <u><b>JSON Request Body</b></u>
+
+  The example below checks which principals can access the "production-system" asset. The Falcon SGNL Principal Search API also supports multiple queries in the same request.
+
+  ``` json
+  {
+    "queries": [
+      {
+        "action": "access",
+        "assetId": "production-system"
+      }
+    ]
+  }
+
+   ```
+
+  <u><b>Multiple Query Example</b></u>
+
+  ``` json
+  {
+    "queries": [
+      {
+        "action": "access",
+        "assetId": "production-system"
+      },
+      {
+        "action": "write",
+        "assetId": "production-system"
+      }
+    ]
+  }
+
+   ```
+
+  Visit the [Falcon SGNL developer site](https://developer.sgnl.ai/#sgnl-public-api) for more information.
+}

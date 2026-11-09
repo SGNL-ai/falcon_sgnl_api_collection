@@ -1,0 +1,63 @@
+meta {
+  name: PolicyLens Access Evaluation
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{DATA_AND_POLICY_LENS_API_BASE}}/policylens/v2/access/policyEvaluations
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "_comment": "integrationId is the protected system identifier.",
+      "integrationId": "{{integrationId}}",
+      "principal": {
+          "id": "jane.smith@acmecorp.ai"
+      },
+      "action": "access",
+      "assetId": "production-system"
+  }
+}
+
+script:post-response {
+  // 607,Ferdinand,Blesing,48,fblesinggu@abc.net.au,Male,29836 Nevada Parkway,Kansas City,MO,United States,816-578-9237,General Manager,1066
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  ### Policy Evaluations
+  
+  This endpoint allows you to evaluate a policy by making an HTTP POST request to the specified URI. The request should include a payload with the following parameters in the raw request body:
+  
+  - `integrationId`: The integration ID for the policy evaluation.
+  - `principal`: An object containing the ID of the principal.
+  - `action`: The action being evaluated.
+  - `assetId`: The ID of the asset being evaluated.
+      
+  
+  The response to this request will have a status code of 200 and a content type of application/json. It will include the following parameters:
+  
+  - `action`: The action being evaluated.
+  - `assetId`: The ID of the asset being evaluated.
+  - `decision`: The decision of the policy evaluation.
+  - `defaultDecision`: A boolean indicating if the default decision was applied.
+  - `evaluationDuration`: The duration of the evaluation process.
+  - `integrationId`: The integration ID for the policy evaluation.
+  - `issuedAt`: The timestamp when the evaluation was issued.
+  - `policyVersions`: An array containing information about the policy versions, including enforcement status, ID, logging status, and decision.
+  - `principalId`: The ID of the principal.
+  - `reasons`: An array of reasons for the decision, if available.
+      
+  
+  Make sure to provide the required parameters in the request payload to evaluate the policy and interpret the response to determine the decision and other relevant details.
+}

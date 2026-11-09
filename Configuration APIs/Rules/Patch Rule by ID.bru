@@ -1,0 +1,39 @@
+meta {
+  name: Patch Rule by ID
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/rules/{{ruleId}}
+  body: json
+  auth: bearer
+}
+
+body:json {
+  [
+      {
+          "op":   "replace",
+          "path": "/actions/0/params/requestBody",
+          "value": "{\"text\":\"INFO:  ${.user.profile__displayname} (${.user.id}) added.\"}"
+      }
+  ]
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This HTTP PATCH request is used to update a specific rule identified by the provided ruleId in the URL. The request payload should be in raw format and should contain an array of objects, where each object specifies the operation (op), the path to the attribute being updated (path), and the new value (value).
+  
+  ### Request Payload
+  
+  - `op`: The operation to be performed (e.g., add, replace, remove).
+  - `path`: The path to the attribute being updated.
+  - `value`: The new value to be set.
+}

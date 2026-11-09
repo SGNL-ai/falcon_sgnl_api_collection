@@ -1,0 +1,94 @@
+meta {
+  name: Falcon SGNL Developer Training
+}
+
+auth {
+  mode: none
+}
+
+vars {
+  clientName:
+  jurisdictionId:
+  tenantId:
+}
+vars:secret [
+  PROTECTED_SYSTEM_BEARER_TOKEN
+]
+vars {
+  SGNL_ACCESS_API_URL: https://{{clientName}}.sgnlapis.cloud/access/v2/evaluations
+  SGNL_ASSET_SEARCH_API_URL: https://{{clientName}}.sgnlapis.cloud/access/v2/search/assets
+  SGNL_PRINCIPAL_SEARCH_API_URL: https://{{clientName}}.sgnlapis.cloud/access/v2/search/principals
+  SGNL_DIRECTORY_API_URL: https://{{clientName}}.sgnlapis.cloud/access/v2/directory/query
+  SGNL_PROVIDERS_API_URL: https://{{clientName}}.sgnlapis.cloud/access/v2/providers
+  SGNL_CONFIG_URL: https://{{clientName}}.sgnlapis.cloud/config/v2
+  SGNL_AUTH_URL: https://{{clientName}}.sgnlapis.cloud/auth/v2/clients
+  SGNL_AUTH_BASE_URL: https://{{clientName}}.sgnlapis.cloud/auth/v2
+}
+vars:secret [
+  CONFIG_API_BEARER_TOKEN
+]
+vars {
+  DATA_AND_POLICY_LENS_API_BASE: https://{{clientName}}.sgnl.cloud/api/config
+  datasourceId:
+  directoryId:
+  groupMemberEntityId:
+  groupEntityId:
+  userEntityId:
+  appName:
+  SGNL_Development_Training:
+  ruleId:
+  ruleSnippetId:
+  actionId:
+  adapterId:
+  entityId:
+  attributeId:
+  catalogId:
+  gitUrl:
+  personalAccessToken:
+  SoR:
+  integrationId:
+  integrationSecretId:
+  snippetId:
+  snippetVersionId:
+  pageToken:
+  pageSize:
+  policyId:
+  policyVersionId:
+  policyGroupId:
+  relationshipId:
+  teamId:
+  userId:
+  labelId:
+  permissionSetId:
+  ENTITY_CSV_FILE_PATH:
+  CONFIG_API_BEARER_TOKEN:
+}
+
+docs {
+  This collection includes REST API examples for the Falcon SGNL Access, Authentication, and Configuration APIs.
+
+  Please update the following environment variables with your values:
+
+  1. **clientName** - Replace the value with the name of your Falcon SGNL client. You may find your client name by logging into the Falcon SGNL console, clicking on the "Admin" icon on the left navigation bar, and selecting "Environment".
+
+  2. **tenantId** - Replace the value with the id of your Falcon SGNL tenant. You may find your tenant id by logging into the Falcon SGNL console, clicking on the "Admin" icon on the left navigation bar, and selecting "Environment".
+
+  3. **jurisdictionId** - Replace the value with the id of your Falcon SGNL jurisdiction. You may find your jurisdiction id by logging into the Falcon SGNL console, clicking on the "Admin" icon on the left navigation bar, and selecting "Environment".
+
+  4. **PROTECTED_SYSTEM_BEARER_TOKEN** - Replace this value with the authentication token you generate for your test protected system. You may generate a token by logging into the Falcon SGNL console, clicking on the "Protected Systems" icon on the left navigation bar, and selecting your protected system. Once you are viewing the protected system details, click on the "Authentication" tab. You can generate a token and copy the token value.
+
+  5. **CONFIG_API_BEARER_TOKEN** - This token is used to make Config API requests. Run the **signInWithPassword** request in the **Falcon SGNL Client Auth** folder first - the post-response script will automatically store the id token in the **CONFIG_API_BEARER_TOKEN** environment variable used by all the Config API requests in the collection.
+
+  6. **userId** - Set this variable to the user's UUID which should own Falcon SGNL configuration assets (snippets, policy, etc.).
+
+
+  For support, email your request to [<b>support@sgnl.ai</b>](https://mailto:support@sgnl.ai).
+
+  For a product overview, visit our [product page](https://sgnl.ai/product/) on our site.
+
+  <u><b>Architecture Overview</b></u>
+
+  The Falcon SGNL platform integrates into your existing environment by providing protected system (e.g. API gateways, cloud service providers, Microservices) integrations and data ingest adapters (e.g. ServiceNow, Okta, Azure AD). Protected systems use the Falcon SGNL Access Service runtime API for checking if a principal is allowed to access a protected asset, and the systems of records are supported through adapters that leverage the Falcon SGNL adapter framework and data ingestion services.
+
+  <img src="https://content.pstmn.io/d6cc8919-1e46-4610-a5a3-938db4a88586/U2NyZWVuc2hvdCAyMDI0LTAzLTI5IGF0IDEwLjQ2LjUy4oCvQU0ucG5n">
+}

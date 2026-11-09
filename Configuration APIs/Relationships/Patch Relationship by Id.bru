@@ -1,0 +1,23 @@
+meta {
+  name: Patch Relationship by Id
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/relationships/{{relationshipId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [{"op":"replace","path":"/name","value":"Test"}]
+}
+
+settings {
+  encodeUrl: true
+}

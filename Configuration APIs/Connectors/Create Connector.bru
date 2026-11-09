@@ -1,0 +1,28 @@
+meta {
+  name: Create Connector
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/connectors
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "tenantId": "{{tenantId}}",
+    "displayName": "My Connector",
+    "description": "Sample connector",
+    "enabled": true
+  }
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Patch Policy by Id
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/policies/{{policyId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [{"op":"remove","path":"/ownedBy/userId"}]
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,36 @@
+meta {
+  name: Get Rule Snippets
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/ruleSnippets?tenantId={{tenantId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  tenantId: {{tenantId}}
+  ~pageToken: 
+  ~pageSize: 2
+  ~countOnly: true
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  
+  This endpoint makes an HTTP GET request to retrieve rule snippets for a specific tenant. The request should be made to {{configUrl}}/ruleSnippets with the tenantId as a query parameter. 
+  
+  The last execution of this request returned a 200 status code with a response in JSON format. The response body included a "data" field, which was an empty array.
+  
+  
+}

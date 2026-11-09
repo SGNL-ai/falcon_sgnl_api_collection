@@ -1,0 +1,23 @@
+meta {
+  name: Patch Policy Group by Id
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/policyGroups/{{policyGroupId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [{"op":"replace","path":"/policyVersions/0/policyVersionId","value":"{{policyVersionId}}"}]
+}
+
+settings {
+  encodeUrl: true
+}

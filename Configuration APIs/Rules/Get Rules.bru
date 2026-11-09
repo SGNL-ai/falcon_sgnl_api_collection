@@ -1,0 +1,27 @@
+meta {
+  name: Get Rules
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/rules?tenantId={{tenantId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  tenantId: {{tenantId}}
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This endpoint makes an HTTP GET request to retrieve rules for a specific tenant. It includes the `tenantId` as a query parameter in the URL. The response will have a status code of 200 and a content type of `application/json`. The response body will contain a `data` array, which may include the rules for the specified tenant.
+}

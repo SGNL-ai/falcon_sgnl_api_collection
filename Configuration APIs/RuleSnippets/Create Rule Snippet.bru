@@ -1,0 +1,39 @@
+meta {
+  name: Create Rule Snippet
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/ruleSnippets
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "tenantId": "{{tenantId}}",
+      "displayName": "Okta User Exists",
+      "nodes": [
+          {
+              "nodeName": "user",
+              "entityId": "{{entityId}}"
+          }
+      ],
+      "attributes": [
+          {
+              "nodeName": "user",
+              "attributeId": "{{attributeId}}",
+              "primaryKey": true
+          }
+      ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}

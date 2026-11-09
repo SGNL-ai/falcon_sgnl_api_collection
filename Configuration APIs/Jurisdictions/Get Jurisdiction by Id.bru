@@ -1,0 +1,32 @@
+meta {
+  name: Get Jurisdiction by Id
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/jurisdictions/{{jurisdictionId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+script:post-response {
+  let response = res.getBody();
+
+  // Response is a single object, not an array
+  if (response && response.id) {
+    bru.setEnvVar("jurisdictionId", response.id);
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This API endpoint retrieves information about a specific jurisdiction identified by the `jurisdictionId`. Upon a successful GET request, the server responds with a status code of 200 and a JSON object containing the details of the jurisdiction, including its creation and modification timestamps, display name, and unique identifier.
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Create OIDC Provider
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/oidcProviders
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "oidcClientId": "your-oidc-client-id",
+    "clientSecret": "your-client-secret",
+    "issuer": "https://your-idp.example.com/",
+    "enforced": false
+  }
+}
+
+settings {
+  encodeUrl: true
+}

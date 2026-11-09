@@ -1,0 +1,23 @@
+meta {
+  name: Patch Snippet by Id
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/snippets/{{snippetId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [{"op":"replace","path":"/displayName","value":"test"}]
+}
+
+settings {
+  encodeUrl: true
+}

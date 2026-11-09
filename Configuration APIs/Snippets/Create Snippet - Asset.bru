@@ -1,0 +1,30 @@
+meta {
+  name: Create Snippet - Asset
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/snippets
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "tenantId": "{{tenantId}}",
+      "labelIds": [],
+     "ownedBy": {"userId":"{{userId}}"},
+      "displayName": "Example Postman asset",
+      "description": "Example Postman asset",
+      "scope": "ASSET"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

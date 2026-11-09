@@ -1,0 +1,19 @@
+meta {
+  name: Remove Team Member
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{SGNL_CONFIG_URL}}/teams/{{teamId}}/members/{{userId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Patch Entity by Id
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/entities/{{entityId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [
+      {
+          "op": "replace",
+          "path": "/syncEnabled",
+          "value": true
+      }
+  ]
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,29 @@
+meta {
+  name: Patch Policy Version by Id
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/policyVersions/{{policyVersionId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [
+      {
+          "op": "replace",
+          "path": "/approvedBy",
+          "value": "{{userId}}"
+      }
+  ]
+}
+
+settings {
+  encodeUrl: true
+}

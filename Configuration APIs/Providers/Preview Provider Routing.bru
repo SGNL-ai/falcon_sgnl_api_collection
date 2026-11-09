@@ -1,0 +1,31 @@
+meta {
+  name: Preview Provider Routing
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/providers/{{providerId}}/preview
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "data": {
+      "protocol": {
+        "issuer": {
+          "id": "sample-application-id"
+        }
+      }
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,38 @@
+meta {
+  name: Create Snippet Version - Asset
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/snippetVersions
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "condition": {
+          "predicate": {
+              "lhs": {
+                  "queryFieldName": "assetId"
+              },
+              "op": "RegexEqualTo",
+              "rhs": {
+                  "string": ".*"
+              }
+          }
+      },
+      "description": "Any asset",
+      "snippetId": "{{snippetId}}",
+      "version": 1
+  }
+}
+
+settings {
+  encodeUrl: true
+}

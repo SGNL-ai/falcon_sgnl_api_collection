@@ -1,0 +1,23 @@
+meta {
+  name: Delete Adapter by Id
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{SGNL_CONFIG_URL}}/adapters/{{adapterId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~attributeId: 82b8f28f-c1f5-47a3-9f62-66ac011c22e2
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

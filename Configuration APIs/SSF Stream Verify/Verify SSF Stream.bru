@@ -1,0 +1,19 @@
+meta {
+  name: Verify SSF Stream
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/ssfStreamVerify/{{ssfStreamId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

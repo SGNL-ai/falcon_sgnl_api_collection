@@ -1,0 +1,68 @@
+meta {
+  name: Access Evaluation
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_ACCESS_API_URL}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{PROTECTED_SYSTEM_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "principal": {
+      "id": "jane.smith@acmecorp.ai",
+      "ipAddress": "172.217.22.14",
+      "deviceId": "48:65:ee:17:7e:0b"
+    },
+    "queries": [
+      {
+        "action": "assume role",
+        "assetId": "SGNL_EC2_Admin"
+      }
+    ],
+    "context": {
+      "appName": "AWS",
+      "_comment_": "Not being used, only for edification"
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+
+  Evaluate whether a principal can perform actions on assets.
+
+  ### Request Body
+  - `principal` (object, required)
+    - `id` (string, required): Identifier for the principal (e.g. email address).
+    - `ipAddress` (string, optional): IP address from which the principal is making the request.
+    - `deviceId` (string, optional): The identifier for the device making the request.
+  - `queries` (array, required): Collection of assets and/or actions (1-20 items).
+    - `action` (string): Action the principal is trying to perform on the asset.
+    - `assetId` (string): Identifier for the asset.
+  - `context` (object, optional): Additional context key-value pairs for the access query.
+
+  ### Response (200 OK)
+  - `principalId` (string): Principal making the request.
+  - `ipAddress` (string): IP address from which the principal made the request.
+  - `deviceId` (string): The identifier for the device making the request.
+  - `decisions` (array): Access decisions.
+    - `action` (string): The action evaluated.
+    - `assetId` (string): Identifier for the asset.
+    - `decision` (string): "Allow" or "Deny".
+    - `reasons` (array): Reasons associated with the decision.
+  - `evaluationDuration` (number): Time taken to make a decision in milliseconds.
+  - `issuedAt` (string): Timestamp of when the response was issued.
+
+}

@@ -1,0 +1,45 @@
+meta {
+  name: Create SSO Session
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{SGNL_AUTH_BASE_URL}}/ssoSessions
+  body: json
+  auth: none
+}
+
+params:query {
+  ~callbackUrlId: Console
+}
+
+body:json {
+  {
+    "authzCode": "<authorization_code_from_idp>",
+    "state": "<state_parameter_from_sso_flow>"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+
+  ### Create SSO Session
+
+  Retrieve the user email from the identity provider using the authorization code and create a session. This is the second step of the SSO authentication flow, after the user has authenticated with the IdP via the **Sign In With SSO** endpoint.
+
+  ### Query Parameters
+  - `callbackUrlId` (string, optional): The identifier of the OIDC callback URL. Values: "Console" or "Admin".
+
+  ### Request Body
+  - `authzCode` (string, required): The OAuth authorization code returned from the identity provider.
+  - `state` (string, required): The OIDC state parameter passed between Falcon SGNL and the IdP (exactly 41 characters).
+
+  ### Response (200 OK)
+  - `idToken` (string): The ID token for the authenticated session. Use this as a bearer token for subsequent Config API requests.
+
+}

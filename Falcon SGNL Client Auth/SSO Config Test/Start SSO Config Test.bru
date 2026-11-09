@@ -1,0 +1,49 @@
+meta {
+  name: Start SSO Config Test
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_AUTH_BASE_URL}}/startSSOConfigTest
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "oidcClientId": "<your_oidc_client_id>",
+    "clientSecret": "<your_oidc_client_secret>",
+    "issuer": "https://your-idp-domain.example.com"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+
+  ### Start SSO Config Test
+
+  Start an SSO configuration test by providing your OIDC provider details. Returns a redirect URL to authenticate with the identity provider.
+
+  Requires authentication with a valid ID token.
+
+  ### Request Body
+  - `oidcClientId` (string, required): The OIDC client ID from your identity provider.
+  - `clientSecret` (string, required): The OIDC client secret from your identity provider.
+  - `issuer` (string, required): The issuer URL of your identity provider (e.g. "https://dev-12345.okta.com").
+
+  ### Response (200 OK)
+  - `redirectURL` (string): URL to redirect the user to for identity provider authentication. Open this URL in a browser to continue the SSO test flow.
+
+  ### Next Step
+  After authenticating with the identity provider, capture the authorization code and state from the callback URL, then use them in the **Verify SSO Config** request.
+
+}

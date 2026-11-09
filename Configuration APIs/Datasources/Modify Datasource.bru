@@ -1,0 +1,60 @@
+meta {
+  name: Modify Datasource
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{SGNL_CONFIG_URL}}/datasources
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "displayName": "Azure AD",
+      "description": "Azure Active Directory",
+      "defaultSyncFrequency": "MINUTELY",
+      "defaultSyncMinInterval": 2,
+      "defaultApiCallFrequency": "SECONDLY",
+      "defaultApiCallMinInterval": 5,
+      "syncEnabled": true,
+      "icon": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOCAxOCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iMTMuMjUiIHkxPSIxMy4wMiIgeDI9IjguNjIiIHkyPSI0LjI1IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTk4OGQ5Ii8+PHN0b3Agb2Zmc2V0PSIuOSIgc3RvcC1jb2xvcj0iIzU0YWVmMCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMTEuMjYiIHkxPSIxMC40NyIgeDI9IjE0LjQ2IiB5Mj0iMTUuOTkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9Ii4xIiBzdG9wLWNvbG9yPSIjNTRhZWYwIi8+PHN0b3Agb2Zmc2V0PSIuMjkiIHN0b3AtY29sb3I9IiM0ZmFiZWUiLz48c3RvcCBvZmZzZXQ9Ii41MSIgc3RvcC1jb2xvcj0iIzQxYTJlOSIvPjxzdG9wIG9mZnNldD0iLjc0IiBzdG9wLWNvbG9yPSIjMmE5M2UwIi8+PHN0b3Agb2Zmc2V0PSIuODgiIHN0b3AtY29sb3I9IiMxOTg4ZDkiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBmaWxsPSIjNTBlNmZmIiBkPSJNMS4wMSAxMC4xOWw3LjkyIDUuMTQgOC4wNi01LjE2TDE4IDExLjM1bC05LjA3IDUuODRMMCAxMS4zNWwxLjAxLTEuMTZ6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEuNjEgOS41M0w4LjkzLjgxbDcuNDcgOC43My03LjQ3IDQuNzItNy4zMi00LjczeiIvPjxwYXRoIGZpbGw9IiM1MGU2ZmYiIGQ9Ik04LjkzLjgxdjEzLjQ1TDEuNjEgOS41MyA4LjkzLjgxeiIvPjxwYXRoIGZpbGw9InVybCgjYSkiIGQ9Ik04LjkzLjgxdjEzLjQ1bDcuNDctNC43Mkw4LjkzLjgxeiIvPjxwYXRoIGZpbGw9IiM1M2IxZTAiIGQ9Ik04LjkzIDcuNzZsNy40NyAxLjc4LTcuNDcgNC43MnYtNi41eiIvPjxwYXRoIGZpbGw9IiM5Y2ViZmYiIGQ9Ik04LjkzIDE0LjI2TDEuNjEgOS41M2w3LjMyLTEuNzd2Ni41eiIvPjxwYXRoIGZpbGw9InVybCgjYikiIGQ9Ik04LjkzIDE3LjE5TDE4IDExLjM1bC0xLjAxLTEuMTgtOC4wNiA1LjE2djEuODZ6Ii8+PC9zdmc+",
+      "address": "graph.microsoft.com/v1.0",
+      "adapter": {
+          "hostname": "adapter.sgnl.svc.cluster.local",
+          "port": 8088,
+          "disableTls": true,
+          "apiVersion": "V1",
+          "supportedAuthMechanisms": [
+              "oAuth2ClientCredentials"
+          ],
+          "config": "ewoJInZlcnNpb24iOiAxLAoJImNvbmZpZyI6IHsKCQkicmVxdWVzdFRpbWVvdXQiOiAiMTBzIiwKCQkiYXp1cmVhZCI6IHt9Cgl9Cn0K"
+      },
+      "tenantId": "{{tenantId}}",
+      "auth": {
+          "oAuth2ClientCredentials": {
+              "clientId": "{{clientId}}",
+              "scope": "https://graph.microsoft.com/.default",
+              "tokenUrl": "https://login.microsoftonline.com/{{azureTenantId}}/oauth2/v2.0/token",
+              "clientSecret": "{{clientSecret}}",
+              "authStyle": "AutoDetect"
+          }
+      }
+  }
+}
+
+script:post-response {
+  let response = res.getBody(),
+      id = response['id'];
+  
+  bru.setEnvVar("datasourceId", id);
+}
+
+settings {
+  encodeUrl: true
+}

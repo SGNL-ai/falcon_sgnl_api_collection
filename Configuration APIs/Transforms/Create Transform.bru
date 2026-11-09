@@ -1,0 +1,28 @@
+meta {
+  name: Create Transform
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/transforms
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "integrationId": "{{integrationId}}",
+    "displayName": "My Transform",
+    "description": "Sample transform",
+    "script": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+}

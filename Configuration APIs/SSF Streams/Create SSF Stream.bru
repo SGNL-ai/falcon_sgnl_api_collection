@@ -1,0 +1,29 @@
+meta {
+  name: Create SSF Stream
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/ssfStreams
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "displayName": "My SSF Stream",
+    "description": "Receives security signals",
+    "type": "caep",
+    "issuer": "https://your-idp.example.com/",
+    "audience": "your-audience-id"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

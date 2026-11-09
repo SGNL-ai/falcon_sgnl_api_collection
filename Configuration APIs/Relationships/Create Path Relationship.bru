@@ -1,0 +1,43 @@
+meta {
+  name: Create Path Relationship
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/relationships?tenantId={{tenantId}}
+  body: json
+  auth: bearer
+}
+
+params:query {
+  tenantId: {{tenantId}}
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "tenantId": "{{tenantId}}",
+      "name": "TestPathRelationship",
+      "displayName": "TestPathRelationship",
+      "path": {
+          "steps": [
+              {
+                  "relationshipId": "4f9c1f1e-51d0-402a-bbc4-7d814eba2176",
+                  "direction": "Backward"
+              },
+              {
+                  "relationshipId": "01fb6e47-96d3-4015-bf6d-55e18425ecb0",
+                  "direction": "Forward"
+              }
+          ]
+      }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

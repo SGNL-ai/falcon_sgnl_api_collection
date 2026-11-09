@@ -1,0 +1,19 @@
+meta {
+  name: Get Catalog Template By File Name
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/catalogs/{{catalogId}}/templates/{{SoR}}.yaml
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

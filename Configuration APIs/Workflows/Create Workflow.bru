@@ -1,0 +1,28 @@
+meta {
+  name: Create Workflow
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/workflows
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "tenantId": "{{tenantId}}",
+    "displayName": "My Workflow",
+    "description": "Sample workflow",
+    "enabled": true
+  }
+}
+
+settings {
+  encodeUrl: true
+}

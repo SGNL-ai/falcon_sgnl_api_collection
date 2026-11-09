@@ -1,0 +1,23 @@
+meta {
+  name: Get Workflows
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/workflows?tenantId={{tenantId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  tenantId: {{tenantId}}
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

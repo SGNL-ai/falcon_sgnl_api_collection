@@ -1,0 +1,19 @@
+meta {
+  name: Delete Protected System by Id
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{SGNL_CONFIG_URL}}/integrations/{{integrationId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

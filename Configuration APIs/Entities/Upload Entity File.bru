@@ -1,0 +1,23 @@
+meta {
+  name: Upload Entity File
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/entities/{{entityId}}/upload/csv
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:multipart-form {
+  ~file: @file({{ENTITY_CSV_FILE_PATH}}) @contentType(text/csv)
+}
+
+settings {
+  encodeUrl: true
+}

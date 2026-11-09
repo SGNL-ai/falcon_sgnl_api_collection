@@ -1,0 +1,26 @@
+meta {
+  name: Preview Transform Template
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/transforms/template/preview
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+    "data": "{\"decisions\":{\"allow\":true,\"reason\":\"Policy matched\"}}",
+    "template": "{\"allow\": {{.decisions.allow}}}"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

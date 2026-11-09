@@ -1,0 +1,30 @@
+meta {
+  name: Create Entity
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/entities
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "datasourceId": "{{datasourceId}}",
+      "displayName": "User",
+      "externalId": "User",
+      "syncEnabled": false,
+      "pagesOrderedById": false,
+      "pageSize": 999
+  }
+}
+
+settings {
+  encodeUrl: true
+}

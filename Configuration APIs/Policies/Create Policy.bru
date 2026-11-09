@@ -1,0 +1,29 @@
+meta {
+  name: Create Policy
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/policies
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "displayName": "Sample Postman Policy (3)",
+      "description": "Sample Postman policy (3).",
+      "decision": "Allow",
+      "ownedBy": {"userId":"{{userId}}"},
+      "tenantId": "{{tenantId}}"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

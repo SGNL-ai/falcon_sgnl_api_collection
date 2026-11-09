@@ -1,0 +1,33 @@
+meta {
+  name: Create Parent Relationship
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/relationships?tenantId={{tenantId}}
+  body: json
+  auth: bearer
+}
+
+params:query {
+  tenantId: {{tenantId}}
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "tenantId": "{{tenantId}}",
+      "name": "parent",
+      "parent": {
+          "childEntityId": "{{entityId}}"
+      }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,39 @@
+meta {
+  name: Create Protected System
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{SGNL_CONFIG_URL}}/integrations
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  {
+      "defaultPolicyDecision": "Deny",
+      "description": "",
+      "displayName": "Joe's Demo PS",
+      "requestConfig": {
+          "assetId": [
+          ],
+          "principalId": [
+              {
+                  "attributeId": "7940d89d-784a-496e-acbb-ae56ead657f9"
+              }
+          ]
+      },
+      "tenantId": "{{tenantId}}",
+      "type": "GenericWebhook-1.0.0"
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+}

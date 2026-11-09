@@ -1,0 +1,19 @@
+meta {
+  name: Get Team Permission Set Assignments
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{SGNL_CONFIG_URL}}/teams/{{teamId}}/permissionSetAssignments
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,31 @@
+meta {
+  name: Patch Protected System By Id
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{SGNL_CONFIG_URL}}/integrations/{{integrationId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+body:json {
+  [{"op":"add","path":"/address","value":"hello2.com"}]
+}
+
+script:post-response {
+  let response = res.getBody(),
+      id = response['id'];
+  
+  if(id != null)
+  bru.setEnvVar("datasourceId", id);
+}
+
+settings {
+  encodeUrl: true
+}
