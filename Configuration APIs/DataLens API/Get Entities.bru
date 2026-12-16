@@ -5,16 +5,13 @@ meta {
 }
 
 get {
-  url: {{DATA_AND_POLICY_LENS_API_BASE}}/datalens/v0/entities?entityId={{entityId}}&filter=profile__email eq 'sgnl-training@sgnl.ai'&attributes=id,name
+  url: {{DATA_AND_POLICY_LENS_API_BASE}}/datalens/v1/graph/queryEntity?entityId={{entityId}}
   body: none
   auth: bearer
 }
 
 params:query {
   entityId: {{entityId}}
-  filter: profile__email eq 'sgnl-training@sgnl.ai'
-  attributes: id,name
-  ~:
 }
 
 auth:bearer {
@@ -26,7 +23,7 @@ settings {
 }
 
 docs {
-  This HTTP GET request retrieves information about entities based on the provided entityId, filter, and attributes. The entityId parameter specifies the entity for which information is requested, the filter parameter allows filtering based on a specific profile attribute, and the attributes parameter specifies the attributes to be included in the response.
+  This HTTP GET request retrieves information about entities based on the provided entityId.
   
-  The response returns a status code of 200 and a JSON object. The "relatedNodes" property is an empty object, and the "results" property contains information about the entity, including its attributes, entityId, name, and relationship count.
+  The response returns a status code of 200 and a JSON object.
 }
