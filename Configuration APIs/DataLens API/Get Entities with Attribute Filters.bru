@@ -1,0 +1,97 @@
+meta {
+  name: Get Entities - Filter by Email
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{DATA_AND_POLICY_LENS_API_BASE}}/datalens/v1/graph/queryEntity?entityId={{entityId}}&entityFilters={{entityFilters}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  entityId: {{entityId}}
+  entityFilters: {{entityFilters}}
+}
+
+auth:bearer {
+  token: {{CONFIG_API_BEARER_TOKEN}}
+}
+
+vars:pre-request {
+  entityId: e896353a-eede-4f75-afd0-d2e2c861e161
+  entityFilters: [{"entityId":"e896353a-eede-4f75-afd0-d2e2c861e161","conditions":[{"attributeId":"9ed3fac6-bd73-4560-93a1-0718285202db","input":"falcon-sgnl-training@crowdstrike.com","op":"EqualTo","isNot":false}],"relationships":[],"conditionType":"and"}]
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  # Get Entities - Filter by Email
+
+  This HTTP GET request queries the DataLens graph for an entity and keeps only the records that match a filter. It returns a 200 status code and a JSON object. The results are capped at 5 nodes (server-side limit, not configurable by customers).
+
+  ## Request
+
+  GET {{DATA_AND_POLICY_LENS_API_BASE}}/datalens/v1/graph/queryEntity
+
+  Base URL: DATA_AND_POLICY_LENS_API_BASE is https://{{clientName}}.sgnl.cloud/api/config. This is sgnl.cloud with path /api/config. It is NOT sgnlapis.cloud/config/v2, which is the Config API base.
+
+  Auth: Bearer token using CONFIG_API_BEARER_TOKEN (from the password or SSO sign-in flow). The Protected System token used for the Access APIs does not work here.
+
+  ## Query parameters
+
+  entityId - The entity to query. Defaults here to e896353a-eede-4f75-afd0-d2e2c861e161 (set in the pre-request vars). Override it in your environment or edit the vars block.
+
+  entityFilters - A JSON array describing the filter, taken from the DataLens UI. It is defined once in the pre-request vars block and Bruno URL-encodes it once (encodeUrl: true).
+
+  ## Filter structure (decoded)
+
+  [
+    {
+      "entityId": "e896353a-eede-4f75-afd0-d2e2c861e161",
+      "conditions": [
+        {
+          "attributeId": "9ed3fac6-bd73-4560-93a1-0718285202db",
+          "input": "falcon-sgnl-training@crowdstrike.com",
+          "op": "EqualTo",
+          "isNot": false
+        }
+      ],
+      "relationships": [],
+      "conditionType": "and"
+    }
+  ]
+
+  Meaning: return records of the entity where attribute 9ed3fac6-... (the email attribute, by inference) EqualTo falcon-sgnl-training@crowdstrike.com. isNot false means the condition is not negated. relationships is empty, so there are no relationship hops. With one condition, conditionType has no effect.
+
+  Notes on the filter:
+  - The DataLens UI filters by attribute UUID (attributeId), not by attribute name.
+  - Matching is case-sensitive and exact. Change "input" to the value you are looking for.
+  - To find other attribute IDs, run this request without entityFilters and inspect the attributes in the response, or use the Attributes folder in the Config APIs.
+
+  ## Where the filter came from
+
+  The entityFilters value was decoded from a DataLens UI link. In that link the JSON is URL-encoded twice (every % shows as %25) because it is nested in a UI route parameter. To decode such a link, apply URL decoding twice:
+
+  decodeURIComponent(decodeURIComponent(encodedString))
+
+  ## Unverified assumptions
+
+  This request combines the v1/graph/queryEntity path from the example with the UI's filter structure. It has not been tested against a live tenant. Two things are assumed:
+
+  1. The API accepts the UI's entityFilters JSON as a query parameter named entityFilters.
+  2. The JSON should be encoded once for the API (Bruno does this), not twice as in the UI link.
+
+  If you get a 400, the response body usually names the offending field. If the parameter name or format differs, open the browser dev tools Network tab, run the same search in the DataLens UI, and copy the backend request to see the exact parameter and encoding the API expects.
+
+  ## Troubleshooting
+
+  400 - The request failed validation. The token was accepted. Check the entityFilters parameter name and structure, that entityId is set, and the URL encoding.
+
+  200 with no data - The request was valid but matched nothing. Check that the input value matches exactly (case-sensitive), that attributeId belongs to this entity, and that the System of Record has synced data. Try removing entityFilters to confirm the entity has data. An empty relatedNodes object is normal.
+
+  401 or 403 - The token is missing, expired, or the wrong type. Re-run the sign-in request to refresh CONFIG_API_BEARER_TOKEN.
+}
